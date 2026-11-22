@@ -38,4 +38,9 @@ AI Agent 全栈项目
 ## 项目初始化
 
 - react + typescript + antd 前端
+    - pnpm i antd
+        - Antd Design 是一套开箱即用、规范统一的企业级组件库，它大幅度降低后台管理系统的开发成本、统一 UI 交互，让开发者聚焦业务而非基础界面。组件思维 70% 来自组件库 30% 自定义组件
+        - 全局样式配置 国际化
+    - 路由配置
+        pnpm i react-router-dom
 - nest.js 后端
