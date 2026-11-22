@@ -1,2 +1,41 @@
-# Enterprise-Knowledge-Base
-企业级 AI 知识库全栈项目：统一沉淀企业资料，支持权限内检索与 AI 提效，前端采用 React + TypeScript + Ant Design，后端采用 NestJS。
+# 企业级知识库全栈项目
+
+## 目的
+
+- 完整地将全栈 Agent 项目流程和工程结构理一遍。
+
+## 需求
+
+- 一家本土千人规模的大型装修集团公司，其中 300 人是销售。
+- 企业资料分散在不同的系统中（ERP 系统、网站、各部门电脑、纸质文档），公司内部没有统一的知识库。沟通、培训成本高。一个新的销售新人需要培训两周，才能了解公司业务，服务于客户...
+
+1.AI 提效
+员工在权限范围内，检索资料，完成工作
+2.数据资产
+打造企业知识库，企业 AI 大脑。
+
+## 原型设计
+
+后台管理系统
+AI Agent 全栈项目
+
+前端 React + TypeScript
+后端 Next.js
+
+- 企业智能知识库登录页
+    - 路由守卫
+        ```typescript
+        <guard>
+            <guanli />
+        </guard>
+        ```
+    - 页面布局
+        layout 组件
+    - UI 组件库
+        antd 企业级组件库 专门为后台管理系统设计的组件库
+    - nest.js login api token 登录接口
+
+## 项目初始化
+
+- react + typescript + antd 前端
+- nest.js 后端
