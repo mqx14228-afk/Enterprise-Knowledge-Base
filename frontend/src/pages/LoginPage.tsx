@@ -11,8 +11,10 @@ import {
     useNavigate,
 } from 'react-router-dom'
 import BrandLogo from '../components/BrandLogo'
+import { authApi } from '../api'
 
 function LoginPage() {
+  const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
   return (
     <>
@@ -24,8 +26,13 @@ function LoginPage() {
                 <p>登录后使用文档、检索、问答与图谱</p>
             </div>
         </Card>
-        <Form layout="vertical" initialValues={{username:"user", password:"123456"}} onFinish={async () => {
+        <Form layout="vertical" initialValues={{username:"user", password:"123456"}} onFinish={async (values: {username: string, password: string}) => {
           setLoading(true)
+          try {
+            const result = await authApi.login(values.username, values.password)
+          } catch (err) {
+            
+          }
         }}>
           <Form.Item name="username" label="用户名" rules={[{ required: true, message: '请输入用户名' }]}>
             <Input size="large" placeholder="请输入用户名" />
