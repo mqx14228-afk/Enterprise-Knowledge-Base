@@ -20,7 +20,7 @@
 AI Agent 全栈项目
 
 前端 React + TypeScript
-后端 Next.js
+后端 Nest.js
 
 - 企业智能知识库登录页
     - 路由守卫
@@ -72,6 +72,20 @@ AI Agent 全栈项目
         两者可以这样配合使用：
         - PG：存 chunk_id + embedding向量 + 权限、分类、创建时间、关联文档ID 这类结构化、可检索、要做权限校验的数据
         - Mongo：用同样 chunk_id 作为主键，存原始内容：原文、markdown、标题、各种五花八门的元数据
+          init.js 建了文件表
 
+## 表关系
 
+### RBAC（Role-Based Access Control，基于角色的访问控制） 角色权限模型
 
+- kh-user 用户表
+- kh-role 角色表
+    parent_id 父角色ID 树状结构 用于多级权限展示，sort 排序
+    permission_type 不同类型的权限
+        1.菜单权限 比如说控制侧边栏能不能看到文档中心路由菜单
+        2.接口权限 控制后端能不能调用审核接口
+        3.操作权限 控制某个按钮能不能点击
+- kh-role_user 角色用户关联表，用户可以有多个角色，角色也可以有多个用户
+- kh_user_permission 用户权限关联表，直接授予用户的额外权限
+- kh_role_permission 角色权限关联表，角色可以有多个权限，权限也可以有多个角色
+- kh_permission 权限表，存储所有权限
