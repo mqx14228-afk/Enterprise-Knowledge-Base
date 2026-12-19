@@ -89,3 +89,28 @@ AI Agent 全栈项目
 - kh_user_permission 用户权限关联表，直接授予用户的额外权限
 - kh_role_permission 角色权限关联表，角色可以有多个权限，权限也可以有多个角色
 - kh_permission 权限表，存储所有权限
+
+## DTO 校验
+
+data transfer object 数据传输对象
+路由 -> 控制器 之前，会根据 DTO 校验用户输入
+class-validator 提供类型校验的装饰器
+
+## 双 Toekn 机制
+
+- 单 token 机制 JWT（JSON Web Token）
+    什么是 JWT？ 登录成功后服务器发给客户端一个自包含的 “凭证纸条”，客户端之后每次请求带上它，服务器不用去查 session 表，就能验证你是谁。
+    用户提交登录表单 username password
+    后端验证成功 user 对象 -> JWT 颁发一个 token（加盐）-> bearer token -> localStorage
+    前端每次请求，都在 Header 中 Authorization 字段带 Bearer token（不会自动带，需要做拦截器，手动添加）
+    后端验证 token 有效，verify token 解出 token 里面的用户对象
+
+- cookie + session 机制 传统的登录机制
+    cookie 在请求头中 每次请求都会自动带 sessionId
+    通过 sessionId -> session 表 session 存储在后端
+    后端根据 sessionId 从 session 表中获取用户对象信息
+    为什么有了 cookie-session 机制还需要 JWT 机制？
+        因为 cookie-session 机制受同源策略的影响，服务器返回 set-cookie，把 sessionId 存储在浏览器的 cookie 中，之后浏览器访问这个网站，自动带上 cookie，cookie 属于同源策略被管控的对象。
+        而 Authorization:Bearer token 是前端代码手动放在请求头里的，不是浏览器自动管理的 cookie。只要 CORS 允许这个请求，前端代码就可以自己带上，不受 cookie 的发送规则约束（当然依然要遵守 CORS 策略）。
+        - 客户端适配：cookie 受浏览器同源策略：JWT 放在请求头，适配 APP、小程序、前后端分离跨域场景
+        - 状态：cookie-session 是由状态的，服务端要存会话；JWT 无状态，服务端不用维护会话，分布式部署时更方便
