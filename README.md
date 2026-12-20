@@ -114,3 +114,12 @@ class-validator 提供类型校验的装饰器
         而 Authorization:Bearer token 是前端代码手动放在请求头里的，不是浏览器自动管理的 cookie。只要 CORS 允许这个请求，前端代码就可以自己带上，不受 cookie 的发送规则约束（当然依然要遵守 CORS 策略）。
         - 客户端适配：cookie 受浏览器同源策略：JWT 放在请求头，适配 APP、小程序、前后端分离跨域场景
         - 状态：cookie-session 是由状态的，服务端要存会话；JWT 无状态，服务端不用维护会话，分布式部署时更方便
+
+## ORM 对象关系映射
+
+Entity（实体类）是 ORM 中映射数据库表的类，类的实例对应表中的一行记录。
+- @nestjs/config
+- @nestjs/typeorm
+
+    userFactory 从环境变量中读取数据库配置
+    注册实体类 entities：[UserEntity, RoleEntity, UserRoleEntity, PermissionEntity, RolePermissionEntity]
