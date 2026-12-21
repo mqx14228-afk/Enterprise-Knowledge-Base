@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { LoginDto } from './auth.dto';
+import { UserService } from '../user/user.service';
 
 // 登录结果
 export interface LoginResult {
@@ -11,7 +12,15 @@ export interface LoginResult {
 
 @Injectable()
 export class AuthService {
+    constructor(private readonly userService: UserService) {
+
+    }
     async login(loginDto: LoginDto) : Promise<LoginResult> {
+        const user = await this.userService.validateCredentials(
+            loginDto.username,
+            loginDto.password,
+        );
+        console.log(user);
         return {
             accessToken: '123456',
             refreshToken: '123456',
