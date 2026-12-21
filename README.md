@@ -123,3 +123,9 @@ Entity（实体类）是 ORM 中映射数据库表的类，类的实例对应表
 
     userFactory 从环境变量中读取数据库配置
     注册实体类 entities：[UserEntity, RoleEntity, UserRoleEntity, PermissionEntity, RolePermissionEntity]
+
+- auth 模块 鉴权模块
+    独立模块 处理 JWT 登录，以后换、加任何鉴权机制
+- user 模块 用户模块
+    - CRUD user.entity.ts
+    - 注册
