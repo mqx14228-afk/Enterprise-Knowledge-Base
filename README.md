@@ -149,3 +149,10 @@ Entity（实体类）是 ORM 中映射数据库表的类，类的实例对应表
     - 状态码
     - 错误信息
     - 错误码
+
+## 角色
+
+1. role entity
+role-code 角色编码 和 role-name 解耦
+role-name 可以改变 role-code 不能改变
+status 角色状态 1 正常 0 禁用
