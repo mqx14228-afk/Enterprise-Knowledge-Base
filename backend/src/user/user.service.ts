@@ -1,5 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { UserEntity } from './entities/user.entity';
+import { UserRoleEntity } from './entities/user-role.entity';
+import { RoleEntity } from './entities/role.entity';
 // 操作数据库表的仓库类型 用于执行数据库操作
 // 例如：查询、插入、更新、删除等
 import { Repository } from 'typeorm';
@@ -11,6 +13,10 @@ export class UserService {
     constructor(
         @InjectRepository(UserEntity)
         private readonly userRepo: Repository<UserEntity>,
+        @InjectRepository(UserRoleEntity)
+        private readonly userRoleRepo: Repository<UserRoleEntity>,
+        @InjectRepository(RoleEntity)
+        private readonly roleRepo: Repository<RoleEntity>,
     ) {}
 
     async findByUsername(username:string) : Promise<UserEntity | null> {
@@ -20,6 +26,28 @@ export class UserService {
                 deleted:false, // 未删除用户
             }
         });
+    }
+
+    // 获得用户的角色编码
+    async getRoleCodes(userId: string) : Promise<string[]> {
+        // 接收用户 ID，从用户角色关联表 kh_user_role 开始查询，
+        // 通过内连接关联角色表 kh_role，
+        // 按角色 ID 匹配两张表，
+        // 并按用户 ID 筛选当前用户，
+        // 只保留状态正常的角色，
+        // 最终返回该用户的角色编码列表。
+        const rows = await this.userRoleRepo
+        // 复杂查询 手动拼接查询语句 sql
+        // ur 是 user-role 表的别名 简称
+        .createQueryBuilder('ur')
+        // 内联查询
+        .innerJoin(RoleEntity, 'r', 'r.id = ur.role_Id')
+        .where('ur.user_Id = :userId', { userId })
+        .andWhere('r.status = 1')
+        .select('r.role_code','roleCode')
+        .getRawMany<{roleCode:string}>();
+
+        return rows.map((r) => r.roleCode);
     }
 
     // 登录验证流程
@@ -46,6 +74,7 @@ export class UserService {
 
         // 获得用户的角色编码                                               
         const roles = await this.getRoleCodes(user.id);
+        console.log(roles,'????');
         
         return {
             username,

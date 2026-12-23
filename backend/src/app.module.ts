@@ -14,6 +14,9 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 
 import { UserEntity } from './user/entities/user.entity';
+import { UserRoleEntity } from './user/entities/user-role.entity';
+import { RoleEntity } from './user/entities/role.entity';
+
 import { UserModule } from './user/user.module';
 
 @Module({
@@ -30,6 +33,8 @@ import { UserModule } from './user/user.module';
         database:config.get<string>('POSTGRES_DB','knowledge_hub'),
         entities: [
           UserEntity,
+          UserRoleEntity,
+          RoleEntity,
         ],
         synchronize: true,
         logging: true, // 开发时开启日志，sql 对不对，生产环境关闭
