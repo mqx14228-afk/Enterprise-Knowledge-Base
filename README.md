@@ -129,3 +129,23 @@ Entity（实体类）是 ORM 中映射数据库表的类，类的实例对应表
 - user 模块 用户模块
     - CRUD user.entity.ts
     - 注册
+
+- orm 流程
+    - Entity 实体类 数据库在代码里的镜像
+        typeorm 提供了相应的装饰器来定义实体的字段和约束
+    - DTO（数据传输对象）
+        出入接口的表单校验器，指定前端能传什么、后端能返回什么，挡掉脏数据
+        class-validator 提供类型校验的装饰器 class-transformer 提供数据转换的装饰器
+        ValidationPipe 校验管道 全局配置 报错信息
+    - Repository 仓库类 数据库操作类
+        跟数据库对话的 “专属服务员” ，封装了增删改查操作，不需要手动写 SQL 语句。
+        - 在 Module 里 TypeOrmModule.forFeature([UserEntity]) 注册实体类，生成 Repository 实例
+        - 在 Service 里通过 @InjectRepository(UserEntity) 注入 Repository 实例
+        - Service 里调用 Repository 实例的方法（如 find()、findOne()、save()、update()、delete() 等），完成数据库操作
+
+## 错误处理
+
+- nestjs 提供了丰富的错误处理机制
+    - 状态码
+    - 错误信息
+    - 错误码
