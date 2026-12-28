@@ -7,6 +7,7 @@ import { RoleEntity } from './entities/role.entity';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { compare } from 'bcryptjs';
+import { PermissionService } from './permission.service';
 
 @Injectable()
 export class UserService {
@@ -17,6 +18,7 @@ export class UserService {
         private readonly userRoleRepo: Repository<UserRoleEntity>,
         @InjectRepository(RoleEntity)
         private readonly roleRepo: Repository<RoleEntity>,
+        private readonly permissionService: PermissionService,
     ) {}
 
     async findByUsername(username:string) : Promise<UserEntity | null> {
@@ -75,6 +77,11 @@ export class UserService {
         // 获得用户的角色编码                                               
         const roles = await this.getRoleCodes(user.id);
         console.log(roles,'????');
+
+        // 获得用户权限
+        // 权限守卫
+        const permissions = await this.permissionService.getUserPermissionCodes(user.id);
+        console.log(permissions,'????');
         
         return {
             username,

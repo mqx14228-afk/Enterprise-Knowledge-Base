@@ -16,6 +16,9 @@ import { AuthModule } from './auth/auth.module';
 import { UserEntity } from './user/entities/user.entity';
 import { UserRoleEntity } from './user/entities/user-role.entity';
 import { RoleEntity } from './user/entities/role.entity';
+import { PermissionEntity } from './user/entities/permission.entity';
+import { RolePermissionEntity } from './user/entities/role-permission.entity';
+import { UserPermissionEntity } from './user/entities/user-permission.entity';
 
 import { UserModule } from './user/user.module';
 
@@ -35,6 +38,9 @@ import { UserModule } from './user/user.module';
           UserEntity,
           UserRoleEntity,
           RoleEntity,
+          PermissionEntity,
+          RolePermissionEntity,
+          UserPermissionEntity,
         ],
         synchronize: true,
         logging: true, // 开发时开启日志，sql 对不对，生产环境关闭

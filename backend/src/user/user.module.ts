@@ -2,9 +2,14 @@ import { Module } from '@nestjs/common';
 import { UserService } from './user.service';
 import { UserController } from './user.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
+
 import { UserEntity } from './entities/user.entity';
 import { UserRoleEntity } from './entities/user-role.entity';
 import { RoleEntity } from './entities/role.entity';
+import { PermissionEntity } from './entities/permission.entity';
+import { RolePermissionEntity } from './entities/role-permission.entity';
+import { UserPermissionEntity } from './entities/user-permission.entity';
+import { PermissionService } from './permission.service';
 
 @Module({
   imports: [
@@ -14,10 +19,17 @@ import { RoleEntity } from './entities/role.entity';
       UserEntity,
       UserRoleEntity,
       RoleEntity,
+      PermissionEntity,
+      RolePermissionEntity,
+      UserPermissionEntity,
     ]),
   ],
   controllers: [UserController],
-  providers: [UserService],
+  // 当前模块中使用的服务
+  providers: [
+    UserService,
+    PermissionService
+  ],
   // 导出UserService， 用于在其他模块中注入
   exports: [UserService]
 })
