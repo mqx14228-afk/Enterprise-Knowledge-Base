@@ -156,3 +156,28 @@ Entity（实体类）是 ORM 中映射数据库表的类，类的实例对应表
 role-code 角色编码 和 role-name 解耦
 role-name 可以改变 role-code 不能改变
 status 角色状态 1 正常 0 禁用
+
+## 模块划分的准则
+
+- 每个模块负责一个功能
+    entity
+- 如果业务复杂，我们可以划分多个模块
+    auth 鉴权，颁发 token，从 user 模块剥离出来
+    permission 有路由守卫，从 user 模块剥离出来
+- 依赖注入 模块间的相互调用
+
+## 基于角色的权限管理
+
+- user
+- role
+- permission
+- role_permission
+- user_permission
+
+基于角色做权限管理，将权限和用户解耦，角色绑定权限，方便批量管控权限。
+
+- 权限表 kh_permission
+    id & parent_id 树状结构 用于多级权限展示
+    sort 排序
+
+- 既可以基于角色分配权限，也可以基于用户分配权限（谨慎使用）
