@@ -181,3 +181,10 @@ status 角色状态 1 正常 0 禁用
     sort 排序
 
 - 既可以基于角色分配权限，也可以基于用户分配权限（谨慎使用）
+
+## team 模块
+
+- team.entity.ts
+- team-member.entity.ts
+
+把公司的组织架构搭建起来了。

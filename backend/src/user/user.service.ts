@@ -87,6 +87,12 @@ export class UserService {
         return this.toAuthUser(user,roles,permissions);
     }
 
+    // 为什么需要把 UserEntity 传进去？
+    // validateCredentials() 在登录校验时已经通过 findByUsername() 查出了完整的 UserEntity。
+    // 它直接传进去，就可以：
+    // 1.复用已经查询到的数据，不需要为了 id、username 等字段再查一次数据库。
+    // 2.一次性提供同一用户的一组完整信息，不必传入大量零散参数。
+    // 3.在转换时只挑出认证需要的字段，排除密码和其他数据库字段。
     async toAuthUser(user: UserEntity, roles: string[], permissions: string[]) : Promise<AuthUser>{
         return {
             userId: user.id,
