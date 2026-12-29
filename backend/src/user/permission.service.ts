@@ -8,7 +8,7 @@ import { RolePermissionEntity } from './entities/role-permission.entity';
 import { UserRoleEntity } from './entities/user-role.entity';
 import { UserPermissionEntity } from './entities/user-permission.entity';
 import { RoleEntity } from './entities/role.entity';
-import { ADMIN_ROLES } from '../common/constants/permission.constants';
+import { ADMIN_ROLES, ADMIN_OPERATION_PERMISSIONS } from '../common/constants/permission.constants';
 
 @Injectable()
 export class PermissionService {
@@ -48,6 +48,12 @@ export class PermissionService {
             .select('DISTINCT p.permission_code','code')
             .getRawMany<{code:string}>();
 
+        // 合并直接权限和基于角色的权限
+        const set = new Set<string>([
+            ...direct.map(item => item.code),
+            ...viaRole.map(item => item.code),
+        ])
+
         // 获取用户绑定的角色编码
         // 检查用户是否是管理员
         const roleCodes = await this.userRoleRepo
@@ -60,16 +66,16 @@ export class PermissionService {
         console.log(roleCodes,'////');
         // 检查用户是否是管理员
         const isAdmin = roleCodes.some( r => (
+            // ADMIN_ROLES 类型不一定为 readonly string[] 所以需要断言为 readonly string[]
             ADMIN_ROLES as readonly string[]
-        ).includes(r.roleCode)
-    );
+        ).includes(r.roleCode));
         console.log(isAdmin,'????');
 
-        // 合并直接权限和基于角色的权限
-        const set = new Set<string>([
-            ...direct.map(item => item.code),
-            ...viaRole.map(item => item.code),
-        ])
+        if(isAdmin) {
+            for(const code of ADMIN_OPERATION_PERMISSIONS) {
+                set.add(code);
+            }
+        }
 
         return [...set];
     }

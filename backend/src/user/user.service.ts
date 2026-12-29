@@ -8,6 +8,7 @@ import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { compare } from 'bcryptjs';
 import { PermissionService } from './permission.service';
+import { AuthUser } from '../auth/auth-user.interface';
 
 @Injectable()
 export class UserService {
@@ -83,9 +84,19 @@ export class UserService {
         const permissions = await this.permissionService.getUserPermissionCodes(user.id);
         console.log(permissions,'????');
         
+        return this.toAuthUser(user,roles,permissions);
+    }
+
+    async toAuthUser(user: UserEntity, roles: string[], permissions: string[]) : Promise<AuthUser>{
         return {
-            username,
-            password,
+            userId: user.id,
+            username: user.username,
+            realName: user.realName,
+            email: user.email,
+            avatar: user.avatar,
+            roles,
+            permissions,
+            teamIds: [],
         }
     }
 }
