@@ -9,6 +9,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { compare } from 'bcryptjs';
 import { PermissionService } from './permission.service';
 import { AuthUser } from '../auth/auth-user.interface';
+import { TeamService } from '../team/team.service';
 
 @Injectable()
 export class UserService {
@@ -20,6 +21,7 @@ export class UserService {
         @InjectRepository(RoleEntity)
         private readonly roleRepo: Repository<RoleEntity>,
         private readonly permissionService: PermissionService,
+        private readonly teamService: TeamService,
     ) {}
 
     async findByUsername(username:string) : Promise<UserEntity | null> {
@@ -94,6 +96,7 @@ export class UserService {
     // 2.一次性提供同一用户的一组完整信息，不必传入大量零散参数。
     // 3.在转换时只挑出认证需要的字段，排除密码和其他数据库字段。
     async toAuthUser(user: UserEntity, roles: string[], permissions: string[]) : Promise<AuthUser>{
+        const teamIds = await this.teamService.listAccessibleTeamIds(user.id);
         return {
             userId: user.id,
             username: user.username,
@@ -102,7 +105,14 @@ export class UserService {
             avatar: user.avatar,
             roles,
             permissions,
-            teamIds: [],
+            teamIds
         }
+    }
+
+    // 更新用户最后登录时间
+    async touchLastLogin(userId: string) : Promise<void> {
+        await this.userRepo.update(userId, {
+            lastLoginAt: new Date(),
+        });
     }
 }

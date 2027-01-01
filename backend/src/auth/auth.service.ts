@@ -21,6 +21,8 @@ export class AuthService {
             loginDto.password,
         );
         console.log(user);
+        // 更新用户最后登录时间
+        await this.userService.touchLastLogin(user.userId);
         return {
             accessToken: '123456',
             refreshToken: '123456',

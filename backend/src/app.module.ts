@@ -19,6 +19,8 @@ import { RoleEntity } from './user/entities/role.entity';
 import { PermissionEntity } from './user/entities/permission.entity';
 import { RolePermissionEntity } from './user/entities/role-permission.entity';
 import { UserPermissionEntity } from './user/entities/user-permission.entity';
+import { TeamEntity } from './team/entities/team.entity';
+import { TeamMemberEntity } from './team/entities/team-member.entity';
 
 import { UserModule } from './user/user.module';
 import { TeamModule } from './team/team.module';
@@ -42,6 +44,8 @@ import { TeamModule } from './team/team.module';
           PermissionEntity,
           RolePermissionEntity,
           UserPermissionEntity,
+          TeamEntity,
+          TeamMemberEntity,
         ],
         synchronize: true,
         logging: true, // 开发时开启日志，sql 对不对，生产环境关闭
